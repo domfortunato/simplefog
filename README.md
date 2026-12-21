@@ -57,7 +57,8 @@ Encounter Library did a review of Simple Fog which explains how it works much be
     - Reveals walled rooms. Hold the SHIFT key to take doors into account.
     - This feature doesn't detect an actual "room", it is limited by sight, so it won't reveal fog over corners.
 - Add an image to the Simple Fog layer which overlays the selected tint for both GMs and Players.
-- Separate fog opacities for the GM and for Assistant GMs (the Assistant GM's, left blank, is the GM's).
+- Separate fog opacities for the GM, for Assistant GMs (the Assistant GM's, left blank, is the GM's)
+  and for players (opaque by default; lower, players see the map faintly through the fog).
 - Works on touch screens: every tool draws where the finger is.
 - Optional, in the module settings:
   - **Fade Fog Changes**: fog a GM reveals or hides fades in on everyone else's screen.

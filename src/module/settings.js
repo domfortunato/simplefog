@@ -54,6 +54,19 @@ export function registerSettings() {
 				label: "SIMPLEFOG.assistantColorAlpha",
 				hint: "SIMPLEFOG.assistantColorAlphaHint"
 			}),
+			// 100 (opaque) is how players have always seen the fog. Not named `playerColorAlpha`: the original
+			// module removed a setting of that name in 1.5.2, and old Scenes may still carry its flag.
+			playerFogAlpha: new NumberField({
+				required: true,
+				nullable: false,
+				initial: 100,
+				min: 0,
+				max: 100,
+				step: 1,
+				integer: true,
+				label: "SIMPLEFOG.playerFogAlpha",
+				hint: "SIMPLEFOG.playerFogAlphaHint"
+			}),
 			gmColorTint: new ColorField({ required: true, nullable: false, initial: "#000000", label: "SIMPLEFOG.gmColorTint" }),
 			playerColorTint: new ColorField({ required: true, nullable: false, initial: "#000000", label: "SIMPLEFOG.playerColorTint" }),
 			fogImageOverlayFilePath: new FilePathField({
@@ -186,7 +199,7 @@ export function registerSettings() {
 export function controlToken(token, active) {
 	if (canvas.simplefog?.visible) {
 		if (active && token.actor?.hasPlayerOwner) {
-			canvas.simplefog.fogColorLayer.alpha = 1;
+			canvas.simplefog.fogColorLayer.alpha = canvas.simplefog.playerFogAlpha();
 			canvas.simplefog.fogColorLayer.tint = canvas.simplefog.getSetting("playerColorTint");
 			canvas.simplefog.fogImageOverlayLayer.alpha = canvas.simplefog.getSetting("fogImageOverlayPlayerAlpha") / 100;
 		} else {

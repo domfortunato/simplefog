@@ -9,6 +9,7 @@
 //   opacity, which also shows the reading can tell fog from no fog;
 // - an Assistant GM sees the fog at the Assistant GM opacity when one is set, else at the GM opacity
 //   (upstream issue #59);
+// - a player sees the fog at the Player Fog Opacity set on the Scene, and opaque again without one;
 // - with a fade time set, a change the Gamemaster makes fades in on the player's screen, while the
 //   Gamemaster sees it at once; with none, it shows at once (upstream issue #16).
 import { CLEAR, FOG, PROBE_TAG, at, fogState, maskAt, probe, probeScene, reload, scaled, screenAt, screenPixel, sweep, until, viewScene } from "./lib.mjs";
@@ -172,6 +173,24 @@ try {
 	const back = await until(as, (want) => canvas.ready && Math.abs((canvas.simplefog.fogColorLayer?.alpha ?? 0) - want) < 0.01, alpha, { timeout: 20000 });
 	a = await alphas();
 	p.check(Boolean(back), "with no Assistant GM opacity set, an Assistant GM sees the fog at the GM opacity", a);
+
+	// A player's fog opacity, set on this Scene, then taken off again.
+	const plAlpha = () => pl.evaluate(() => canvas.simplefog.fogColorLayer?.alpha);
+	await gm.evaluate(() => canvas.scene.setFlag("simplefog", "playerFogAlpha", 40));
+	const seeThrough = await until(pl, () => canvas.ready
+		&& Math.abs((canvas.simplefog.fogColorLayer?.alpha ?? 0) - 0.4) < 0.01, null, { timeout: 20000 });
+	p.check(Boolean(seeThrough), "a player sees the fog at the Player Fog Opacity set on the Scene", { player: await plAlpha() });
+	const ps = await shownAndBare(pl, C, [R, F]);
+	const dimmedP = ps.bare[1].map((x) => Math.round(x * 0.6));
+	console.log(`  note  player at 40%: revealed ${ps.shown[0]} (layer hidden ${ps.bare[0]}),`
+		+ ` fogged ${ps.shown[1]} (layer hidden ${ps.bare[1]})`);
+	p.check(close(ps.shown[1], dimmedP, 8) && close(ps.shown[0], ps.bare[0], 3),
+		"on the player's screen fog at 40% darkens the map by 40%, and revealed fog not at all",
+		{ shown: ps.shown, expected: [ps.bare[0], dimmedP] });
+	await gm.evaluate(() => canvas.scene.unsetFlag("simplefog", "playerFogAlpha"));
+	const opaque = await until(pl, () => canvas.ready && (canvas.simplefog.fogColorLayer?.alpha === 1), null,
+		{ timeout: 20000 });
+	p.check(Boolean(opaque), "with none set on the Scene, a player's fog is opaque again", { player: await plAlpha() });
 
 	// #16: a fade time set for the world, then none.
 	const prevFade = await gm.evaluate(() => game.settings.get("simplefog", "fadeDuration"));

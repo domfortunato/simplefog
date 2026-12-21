@@ -6,6 +6,15 @@ so it installs over the original and every scene keeps its fog. Its releases are
 When a release is cut, its `## Unreleased` heading becomes `## X.Y.Z`: `npm run release X.Y.Z`
 takes that section as the release notes.
 
+## Unreleased
+
+### Added
+- **Player Fog Opacity** in the fog configuration (world defaults and each Scene's): how opaque the
+  fog is on a player's screen. 100 by default, as before; lower, players see the map faintly through
+  fog that is not revealed, and any token Foundry shows them there. A GM previewing a player's view
+  (Preview Player Vision) sees it the same way. The original module had a player opacity until 1.5.2;
+  this one is saved under a new name, so values left on old Scenes by that setting stay ignored.
+
 ## 1.8.0
 
 Changes since 1.7.0: the whole module reviewed against Foundry's documentation, and everything the

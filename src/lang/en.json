@@ -49,10 +49,12 @@
 		"gmFogSettings": "Fog Settings",
 		"gmColorTint": "GM Background Color",
 		"gmColorAlpha": "GM Background Opacity",
-		"gmColorAlphaHint": "How much fog darkens the map on a GM's screen, 0 to 100, so the GM sees what is under it. Players see fog fully opaque. A new Scene starts fogged everywhere, so to a GM the whole map looks darker until fog is revealed; revealed areas look exactly as without Simple Fog.",
+		"gmColorAlphaHint": "How much fog darkens the map on a GM's screen, 0 to 100, so the GM sees what is under it. Players see it at the Player Fog Opacity. A new Scene starts fogged everywhere, so to a GM the whole map looks darker until fog is revealed; revealed areas look exactly as without Simple Fog.",
 		"assistantColorAlpha": "Assistant GM Background Opacity",
 		"assistantColorAlphaHint": "How opaque the fog is for Assistant GMs, 0 to 100. Leave it blank to use the GM Background Opacity.",
 		"playerColorTint": "Player Background Color",
+		"playerFogAlpha": "Player Fog Opacity",
+		"playerFogAlphaHint": "How opaque the fog is on a player's screen, 0 to 100. At 100 players see nothing under fog that is not revealed; lower, they see the map faintly through it, and any token Foundry shows them there too.",
 
 		"fogImageOverlaySettings": "Overlay Image",
 		"fogImageOverlay": "Image",

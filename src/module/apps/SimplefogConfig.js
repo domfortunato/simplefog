@@ -94,6 +94,7 @@ export default class SimplefogConfig extends HandlebarsApplicationMixin(Applicat
 			assistantColorAlpha: Number.isFinite(get("assistantColorAlpha")) ? Math.round(get("assistantColorAlpha")) : null,
 			gmColorTint: hexToWeb(get("gmColorTint")),
 			playerColorTint: hexToWeb(get("playerColorTint")),
+			playerFogAlpha: Math.round(get("playerFogAlpha")),
 			blurEnable: get("blurEnable"),
 			fogImageOverlayFilePath: get("fogImageOverlayFilePath"),
 			fogImageOverlayGMAlpha: Math.round(get("fogImageOverlayGMAlpha")),
